@@ -1,38 +1,92 @@
-.App {
-  text-align: center;
+:root {
+  --primary-font: 'Outfit', sans-serif;
+  --display-font: 'Playfair Display', serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--primary-font);
+  background-color: #fff;
+  color: #000;
+  overflow-x: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.section {
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.5s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.gradient-bg {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.intro.gradient-bg {
+  background: radial-gradient(circle at 50% 50%, #fff8f0 0%, #f7e8d0 100%);
+}
+
+.outro.gradient-bg {
+  background: radial-gradient(circle at 50% 50%, #f0f8ff 0%, #d0e8f7 100%);
+}
+
+.magic-text {
+  font-family: var(--display-font);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sub-text {
+  font-family: var(--primary-font);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: #666;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+
+.content {
+  padding: 2rem;
+  z-index: 1;
+}
+
+.project-item span {
+  font-family: var(--primary-font);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #333;
+}
+
+.projects-row {
+  /* Removed transition to avoid conflict with JS updates */
+  will-change: width, transform;
+  justify-content: center;
+  cursor: grab;
+}
+
+.projects-row.grabbing {
+  cursor: grabbing;
+}
+
+.project-item {
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.project-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
